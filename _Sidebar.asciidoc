@@ -25,60 +25,52 @@
 
 = Project Step-by-step
 
-=== * {home}[`*_Home_*`]
+== * {home}[`*_Home_*`]
 
 ====
 ''''
 ====
 
-=== * {1}[`*_What am I going to build_*`]
-
-====
-''''
-====
-
-
-=== * {2}[`*_Data Sources_*`]
-
-====
-''''
-====
-
-=== * {3}[`*_The product_*`]
-
-====
-''''
-====
-
-=== * {4}[`*_Relational storage vs Non-relational storage_*`]
-
-====
-''''
-====
-
-=== * {5}[`*_Platform Design_*`]
-
-====
-''''
-====
-
-=== * {6}[`*_Storing Data in InfluxDB_*`]
+== * {1}[`*_What am I going to build_*`]
 
 ====
 ''''
 ====
 
 
-=== * {7}[`*_Python Virtual Environment_*`]
+== * {2}[`*_Data Sources_*`]
 
+====
+''''
+====
 
+== * {3}[`*_The product_*`]
+
+====
+''''
+====
+
+== * {4}[`*_Relational storage vs Non-relational storage_*`]
+
+====
+''''
+====
+
+== * {5}[`*_Platform Design_*`]
+
+====
+''''
+====
+
+== * {6}[`*_Storing Data in InfluxDB_*`]
 
 ====
 ''''
 ====
 
 
-=== * {8}[`*_Development Environment_*`]
+== * {7}[`*_Python Virtual Environment_*`]
+
 
 
 ====
@@ -86,7 +78,7 @@
 ====
 
 
-=== * {9}[`*_Publicly Available Dashboard_*`]
+== * {8}[`*_Development Environment_*`]
 
 
 ====
@@ -94,7 +86,7 @@
 ====
 
 
-=== * {10}[`*_Python Libraries_*`]
+== * {9}[`*_Publicly Available Dashboard_*`]
 
 
 ====
@@ -102,7 +94,7 @@
 ====
 
 
-=== * {11}[`*_Setting up InfluxDB_*`]
+== * {10}[`*_Python Libraries_*`]
 
 
 ====
@@ -110,42 +102,50 @@
 ====
 
 
-=== * {12}[`*_Data Ingestion from CSV Files_*`]
+== * {11}[`*_Setting up InfluxDB_*`]
+
 
 ====
 ''''
 ====
 
 
-=== * {13}[`*_Querying the data_*`]
+== * {12}[`*_Data Ingestion from CSV Files_*`]
 
 ====
 ''''
 ====
 
 
-=== * {14}[`*_Grafana on AWS EC2_*`]
+== * {13}[`*_Querying the data_*`]
 
 ====
 ''''
 ====
 
 
-=== * {15}[`*_Data Ingestion from the API_*`]
+== * {14}[`*_Grafana on AWS EC2_*`]
 
 ====
 ''''
 ====
 
 
-=== * {16}[`*_Automating the workflow_*`]
+== * {15}[`*_Data Ingestion from the API_*`]
 
 ====
 ''''
 ====
 
 
-=== * {17}[`*_Final Data Pipeline (Data Feed)_*`]
+== * {16}[`*_Automating the workflow_*`]
+
+====
+''''
+====
+
+
+== * {17}[`*_Final Data Pipeline (Data Feed)_*`]
 
 ====
 ''''
