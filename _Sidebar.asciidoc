@@ -1,7 +1,7 @@
 :home: https://github.com/jecastrom/ironhack-final-project/wiki
 :1: https://github.com/jecastrom/ironhack-final-project/wiki/What-am-I-going-to-build
 :2: https://github.com/jecastrom/ironhack-final-project/wiki/Data-Sources
-:3: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/The-product
+:3: https://github.com/jecastrom/ironhack-final-project/wiki/The-product
 :4: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Relational-DB-vs-Non-Relational-Time-Series-DB
 :5: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Schema-design
 :6: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Storing-Data-in-InfluxDB
