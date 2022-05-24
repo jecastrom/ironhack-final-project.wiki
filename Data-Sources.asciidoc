@@ -1,6 +1,6 @@
 :stylesheet: boot-darkly.css
 :linkcss: boot-darkly.css
-//:image-url-ironhack: https://user-images.githubusercontent.com/63274055/160493319-4d7847e0-e4b3-4432-a2f8-8fb1996756e0.png
+:image-url-ironhack: https://github.com/jecastrom/ironhack-final-project/blob/main/pic/banner%20pro%201.png
 :my-name: Jorge Castro DAPT NOV2021
 :description:
 //:fn-xxx: Add the explanation foot note here bla bla
@@ -46,7 +46,7 @@ ifndef::env-github[]
 :imagesdir: ./
 endif::[]
 
-//image::{image-url-ironhack}[width=1200]
+image::{image-url-ironhack}[width=900]
 
 
 https://www.kaggle.com/datasets/carrie1/ecommerce-data[E-Commerce Data]
