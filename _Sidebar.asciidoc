@@ -12,7 +12,7 @@
 :11: https://github.com/jecastrom/ironhack-final-project/wiki/Building-the-Visualization-Pipeline-Redshift-Data-Warehouse
 :12: https://github.com/jecastrom/ironhack-final-project/wiki/Building-a-Batch-Processing-Pipeline-with-Glue
 :13: https://github.com/jecastrom/ironhack-final-project/wiki/Demo-of-the-Platform
-:14: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Grafana-on-AWS-EC2
+:14: https://github.com/jecastrom/ironhack-final-project/wiki/Project-PowerPoint-Deck
 :15: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Data-Ingestion-from-the-API
 
 
