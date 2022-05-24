@@ -3,7 +3,7 @@
 :2: https://github.com/jecastrom/ironhack-final-project/wiki/Data-Sources
 :3: https://github.com/jecastrom/ironhack-final-project/wiki/The-product
 :4: https://github.com/jecastrom/ironhack-final-project/wiki/Relational-storage-vs-Non-relational-storage
-:5: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Schema-design
+:5: https://github.com/jecastrom/ironhack-final-project/wiki/Platform-Design
 :6: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Storing-Data-in-InfluxDB
 :7: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Python-Virtual-Environment
 :8: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Development-Environment
