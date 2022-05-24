@@ -23,7 +23,7 @@
 
 
 
-== Project Step-by-step
+= Project Step-by-step
 
 === * {home}[`*_Home_*`]
 
@@ -50,13 +50,13 @@
 ''''
 ====
 
-=== * {4}[`*_Relational or not relational_*`]
+=== * {4}[`*_Relational storage vs Non-relational storage_*`]
 
 ====
 ''''
 ====
 
-=== * {5}[`*_Schema Design_*`]
+=== * {5}[`*_Platform Design_*`]
 
 ====
 ''''
