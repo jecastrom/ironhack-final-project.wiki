@@ -14,8 +14,7 @@
 :13: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Querying-the-data
 :14: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Grafana-on-AWS-EC2
 :15: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Data-Ingestion-from-the-API
-:16: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Automating-the-workflow
-:17: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Final-Data-Pipeline
+
 
 
 
@@ -62,23 +61,15 @@
 ''''
 ====
 
-== * {6}[`*_Storing Data in InfluxDB_*`]
+== * {6}[`*_Planning the Data Pipelines_*`]
 
 ====
 ''''
 ====
 
 
-== * {7}[`*_Python Virtual Environment_*`]
+== * {7}[`*_Building the Data Ingestion Pipeline_*`]
 
-
-
-====
-''''
-====
-
-
-== * {8}[`*_Development Environment_*`]
 
 
 ====
@@ -86,7 +77,7 @@
 ====
 
 
-== * {9}[`*_Publicly Available Dashboard_*`]
+== * {8}[`*_Building the Stream To Raw S3 Storage Pipeline_*`]
 
 
 ====
@@ -94,7 +85,7 @@
 ====
 
 
-== * {10}[`*_Python Libraries_*`]
+== * {9}[`*_Building the Stream To DynamoDB Pipeline_*`]
 
 
 ====
@@ -102,7 +93,7 @@
 ====
 
 
-== * {11}[`*_Setting up InfluxDB_*`]
+== * {10}[`*_Building the Visualization API_*`]
 
 
 ====
@@ -110,42 +101,36 @@
 ====
 
 
-== * {12}[`*_Data Ingestion from CSV Files_*`]
+== * {11}[`*_Building the Visualization Pipeline Redshift Data Warehouse_*`]
+
 
 ====
 ''''
 ====
 
 
-== * {13}[`*_Querying the data_*`]
+== * {12}[`*_Building a Batch Processing Pipeline with Glue_*`]
 
 ====
 ''''
 ====
 
 
-== * {14}[`*_Grafana on AWS EC2_*`]
+== * {13}[`*_Demo High Volume Streaming Data Ingestion Platform on AWS_*`]
 
 ====
 ''''
 ====
 
 
-== * {15}[`*_Data Ingestion from the API_*`]
+== * {14}[`*_Project PowerPoint Deck_*`]
 
 ====
 ''''
 ====
 
 
-== * {16}[`*_Automating the workflow_*`]
-
-====
-''''
-====
-
-
-== * {17}[`*_Final Data Pipeline (Data Feed)_*`]
+== * {15}[`*_Data Platform Diagram_*`]
 
 ====
 ''''
