@@ -8,7 +8,7 @@
 :7: https://github.com/jecastrom/ironhack-final-project/wiki/Building-the-Data-Ingestion-Pipeline
 :8: https://github.com/jecastrom/ironhack-final-project/wiki/Building-the-Stream-To-Raw-S3-Storage-Pipeline
 :9: https://github.com/jecastrom/ironhack-final-project/wiki/Building-the-Stream-To-DynamoDB-Pipeline
-:10: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Python-Libraries
+:10: https://github.com/jecastrom/ironhack-final-project/wiki/Building-the-Visualization-API
 :11: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Setting-up-InfluxDB
 :12: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Data-Ingestion-from-CSV-Files
 :13: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Querying-the-data
