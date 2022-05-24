@@ -6,7 +6,7 @@
 :5: https://github.com/jecastrom/ironhack-final-project/wiki/Platform-Design
 :6: https://github.com/jecastrom/ironhack-final-project/wiki/Planning-the-Data-Pipelines
 :7: https://github.com/jecastrom/ironhack-final-project/wiki/Building-the-Data-Ingestion-Pipeline
-:8: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Development-Environment
+:8: https://github.com/jecastrom/ironhack-final-project/wiki/Building-the-Stream-To-Raw-S3-Storage-Pipeline
 :9: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Publicly-Available-dashboard
 :10: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Python-Libraries
 :11: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Setting-up-InfluxDB
