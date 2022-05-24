@@ -46,7 +46,7 @@ ifndef::env-github[]
 :imagesdir: ./
 endif::[]
 
-image::{image-url-ironhack}[width=1200]
+image::{image-url-ironhack}[width=1000]
 
 = About the project:
 
