@@ -1,5 +1,5 @@
 :home: https://github.com/jecastrom/ironhack-final-project/wiki
-:1: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/What-am-I-going-to-build
+:1: https://github.com/jecastrom/ironhack-final-project/wiki/What-am-I-going-to-build
 :2: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Data-Sources
 :3: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/The-product
 :4: https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/wiki/Relational-DB-vs-Non-Relational-Time-Series-DB
