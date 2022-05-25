@@ -30,7 +30,7 @@
 ''''
 ====
 
-== * {1}[`*_What am I going to build_*`]
+== * {1}[`*_The product_*`]
 
 ====
 ''''
@@ -43,7 +43,7 @@
 ''''
 ====
 
-== * {3}[`*_The product_*`]
+== * {3}[`*_What am I going to build_*`]
 
 ====
 ''''
