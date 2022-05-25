@@ -147,18 +147,19 @@ Records written on S3 `s3-data-lake-project`: 1000
 
 === Debugging Redshift Streaming
 
+From the data side:
+
+** Look for any anomalies in the data, data types, null values
+
+From the Redshift side:
+
+To see insert errors on Redshift: query Table `stl_load_errors`
+
 * From the API Gateway side: Debug
 ** Is the data coming into the API gateway?
 ** Is data coming into Kinesis?
 ** Is data coming into the S3 folder of Firehose?
 ** Is the copy of data being inserted into Redshift working?
-
-From the data side:
-** Look for any anomalies in the data, data types, null values
-
-Starting from the Redshift side:
-
-To see insert errors on Redshift: query Table `stl_load_errors`
 
 
 
