@@ -52,7 +52,7 @@ image::{image-url-ironhack}[width=900]
 ''''
 ====
 
-https://github.com/jecastrom/ironhack-final-project/blob/main/Deck%20Final%20Project.pptx[Download Project PowerPoint Deck]
+https://github.com/jecastrom/ironhack-final-project/raw/main/Deck%20Final%20Project.pptx[Download Project PowerPoint Deck]
 
 ====
 ''''
