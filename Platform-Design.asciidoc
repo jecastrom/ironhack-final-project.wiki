@@ -71,5 +71,81 @@ As storage, I will opt for multiple options:
 
 Raw data is going to live on S3, everything coming in will be sent to S3. Data will be in a Non-SQL store, DynamoDB, then I will use Redshift as my data Warehouse.
 
-In terms of how I am going to visualize the data, I opted for Power BI, with an API especially for visualization.
+In terms of how I am going to visualize the data, I opted for Power BI, with an API, especially for visualization.
+
+
+
+
+
+=== Client
+
+Setting up a Client to send the data:
+
+https://user-images.githubusercontent.com/63274055/167126585-fea1d925-62df-42bf-97cd-b9a62a4efa9e.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167126585-fea1d925-62df-42bf-97cd-b9a62a4efa9e.png[width=800]
+
+=== Connect
+
+https://user-images.githubusercontent.com/63274055/167153132-d42160c2-3238-4512-991c-c911275bc5e3.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167153132-d42160c2-3238-4512-991c-c911275bc5e3.png[width=800]
+
+In this Connect face, we have the Client which is sending data to our API Gateway that is hosting a URL.
+
+When the data is sent to the API, in the background is living a Lambda function that is going to get triggered by the API Gateway and that is processing the JSON we have and it is going to access a Buffer and send it into Kinesis. 
+
+=== Buffer
+
+https://user-images.githubusercontent.com/63274055/167160182-a5625423-90fc-49e2-b624-24b3315769b9.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167160182-a5625423-90fc-49e2-b624-24b3315769b9.png[width=800]
+
+Here we have Kinesis in the middle, a message queue. The way message queues work is that we have Producers and we have Consumers. The Producer is going to send data into the Message Queue and the Consumer is going to take data out of the Message Queue. In my case, the Producer is the Lambda Function that sits behind the API Gateway. 
+
+The Lambda Function is getting triggered by the API Gateway and it is going to send or produce the data string for Kinesis. So every message or every transaction or row that is coming in from the dataset that has been processed into JSON is going to be added into Kinesis. Finally, we can have either a Lambda Function or we could have a Kinesis Firehose which will take the data back out.
+
+=== Process
+
+https://user-images.githubusercontent.com/63274055/167196783-afbbef55-fe3e-4019-a9da-6de1ea264188.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167196783-afbbef55-fe3e-4019-a9da-6de1ea264188.png[width=800]
+
+
+There are two ways of processing data. We can either do stream processing or batch processing.
+When we think about Stream Processing we have a Source (Kinesis) and its sends data into 
+Processing (Lambda Function which is triggered by a new Kinesis record), once new data is written 
+into Kinesis the Lambda Function automatically runs and processes the data right away and puts it 
+into a destination.
+
+Batch Processing in another hand starts with the Scheduler. Once the data is put into the data 
+source (S3 Kinesis). A Scheduler(CloudWatch) is going to start and activate the Processing 
+(Lambda Function). The Processing is going to connect to the data source, pull the data,
+process the data then write the data to the destination.
+
+=== Storage
+
+https://user-images.githubusercontent.com/63274055/167223592-e36eb180-ea7e-4d74-9f7f-1acde7339a87.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167223592-e36eb180-ea7e-4d74-9f7f-1acde7339a87.png[width=600]
+
+I am going to use S3 file storage, which is very simple to use and I will use it for bulk imports when we have transactions coming in as a file then we upload them to S3, triggering a bulk import then writing it directly into DynamoDB and the Redshift Data Warehouse. I will use DynamoDB wide column store which is a non-relational database. 
+
+I will use it because for this business application I want to simulate in this project, in my opinion, it does not make sense to use a SQL database. DynamoDB is for the backend where the transactions are going to happen and where the "customer" or user is going to visualize their data, in this case, their invoices and the invoice detail.
+
+This project has a primary use case which is for the actual business and the user, then I have an Analytics use case which is secondary. For this analytics layer which is on top of the actual database layer, Redshift will be my data warehouse. 
+
+This is to simulate what big companies do in this situation, having databases all over the company and they want to use analytics on top of these databases, so they pull data from these databases up into an analytics layer (into a data warehouse) where they have then storage and a way to accessing the data. This is not for transactions or business-related, it is actually a duplication of the data.
+
+=== Visualize
+
+* API's
+** Access for Apps, UIs.
+** Execute queries and transaction
+
+* Power BI
+** Business Intelligence tool
+** Installed on pc
+** Connects to Redshift
+
 
