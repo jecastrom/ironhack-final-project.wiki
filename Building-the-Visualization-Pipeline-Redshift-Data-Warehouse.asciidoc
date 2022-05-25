@@ -47,3 +47,127 @@ ifndef::env-github[]
 endif::[]
 
 image::{image-url-ironhack}[width=900]
+
+====
+''''
+====
+
+
+=== Setting up Redshift Data Warehouse
+
+https://user-images.githubusercontent.com/63274055/168296872-37d1690b-03ce-47e5-a5d6-e1310583fe02.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/168296872-37d1690b-03ce-47e5-a5d6-e1310583fe02.png[width=600]
+
+=== Setting up VPC Security Group for Firehose
+
+To make sure that Firehose can actually send data into Redshift we add an Inbound Rule allowing access to the IP address of Firehouse in my region 52.70.63.192/27.
+
+Created an Elastic IP and made the Redshift Cluster publicly accessible.
+
+https://user-images.githubusercontent.com/63274055/168301607-ecf54b9c-01e2-45c7-9923-64fb344e0233.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/168301607-ecf54b9c-01e2-45c7-9923-64fb344e0233.png[width=600]
+
+=== Creating Redshift Tables
+
+In the Redshift query editor I created the table:
+
+```sql
+create table firehosetransactions(
+	InvoiceNo varchar(200) not null,
+	StockCode varchar(200) not null,
+	Description varchar(200) not null,
+	Quantity int not null,	
+	InvoiceDate varchar(200) not null,
+	UnitPrice float not null,
+	CustomerID int not null,  	
+ 	Country varchar(200) not null
+);
+```
+
+https://user-images.githubusercontent.com/63274055/168320249-f727e567-e3e5-4180-98aa-e5c0206a858c.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/168320249-f727e567-e3e5-4180-98aa-e5c0206a858c.png[width=600]
+
+
+
+=== Bucket and jsonpaths.json
+
+Created new S3 Bucket called `data-firehose-to-redshift`. we need to help `Firehose` to make the transformation from the `JSON` we are putting in into the table in `Redshift`. This is because `Firehose` does not know how are the objects called in the `JSON` string; example CustomerID etc.
+
+So we need to add this guide on a `JSON` file on the S3 so that the incoming data can be detected.
+
+```json
+{
+  "jsonpaths": [
+      "$['InvoiceNo']",
+      "$['StockCode']",
+      "$['Description']",
+      "$['Quantity']",
+      "$['InvoiceDate']",
+      "$['UnitPrice']",
+      "$['CustomerID']",
+      "$['Country']"
+    ]
+}
+```
+
+https://user-images.githubusercontent.com/63274055/168334686-c0096b72-8d2c-4eda-a3ef-88b7ccd6ed66.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/168334686-c0096b72-8d2c-4eda-a3ef-88b7ccd6ed66.png[width=600]
+
+=== Configuring Firehose
+
+* Copy command from S3 to Redshift
+
+```
+COPY firehosetransactions FROM 's3://data-firehose-to-redshift/<manifest>' CREDENTIALS 'aws_iam_role=arn:aws:iam::<aws-account-id>:role/<role-name>' MANIFEST json 's3://data-firehose-to-redshift/jsonpaths.json';
+```
+
+Set the buffer interval to 60 sec so I can see the logs sooner for testing.
+
+https://user-images.githubusercontent.com/63274055/168382099-a09cbf60-90ec-4c2e-897e-90a49a3dca9f.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/168382099-a09cbf60-90ec-4c2e-897e-90a49a3dca9f.png[width=600]
+
+=== Testing the Visualization Pipeline Data Warehouse writing to Redshift
+
+https://github.com/jecastrom/ironhack-final-project/blob/main/pic/test%20redshift%20records.gif[Enlarge image]
+
+image::https://github.com/jecastrom/ironhack-final-project/blob/main/pic/test%20redshift%20records.gif[width=800]
+
+Streaming test results:
+
+Records wrote to Redshift table `firehosetransactions`: 98/1000
+
+Records wrote to DynamoDB: 98/1000
+
+Records written on S3 `s3-data-lake-project`: 1000
+
+=== Debugging Redshift Streaming
+
+* From the API Gateway side: Debug
+** Is the data coming into the API gateway?
+** Is data coming into Kinesis?
+** Is data coming into the S3 folder of Firehose?
+** Is the copy of data being inserted into Redshift working?
+
+From the data side:
+** Look for any anomalies in the data, data types, null values
+
+Starting from the Redshift side:
+
+To see insert errors on Redshift: query Table `stl_load_errors`
+
+
+
+TIP: I have noticed that in the dataset there were some null values and invoice numbers that had a combination of numbers and letters. I have added a line of code on the ingestion to drop any row that contains at least 1 null value and replaced all letters on the invoice numbers by a 9 and tested again with a csv file with 995 transactions to simulate the data streaming and It works!
+
+
+
+
+
+====
+''''
+====
