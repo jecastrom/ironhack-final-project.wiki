@@ -64,3 +64,12 @@ To achieve this we need Data Pipelines and this platform has:
 ** External customers wanting to see their purchase history.
 
 ** Internal stakeholders wanting to use the data for analytics.
+
+====
+''''
+====
+
+
+https://github.com/jecastrom/ironhack-final-project/files/8699593/platform.pdf[Streaming Data Ingestion Platform on AWS PDF download]
+
+image::https://user-images.githubusercontent.com/63274055/168583335-f63a61bb-13d2-4208-9317-729237822721.jpg[width=400]
