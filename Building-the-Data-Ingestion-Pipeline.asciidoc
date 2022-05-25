@@ -52,4 +52,184 @@ image::{image-url-ironhack}[width=900]
 ''''
 ====
 
+=== Creating the Lambda Function for API:
+
+Creating a Lambda Function with a new role to give it permission to write into Kinesis.
+
+https://user-images.githubusercontent.com/63274055/167586007-b2bc62cf-5ea0-45eb-99fb-fb93253d92d8.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167586007-b2bc62cf-5ea0-45eb-99fb-fb93253d92d8.png[width=600]
+
+
+=== Creating API Gateway
+
+https://user-images.githubusercontent.com/63274055/167670433-6d03d9ab-5085-40be-b63a-ffa46db139cb.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167670433-6d03d9ab-5085-40be-b63a-ffa46db139cb.png[width=600]
+
+
+On my AWS account, I selected API Gateway => Create API => Rest API => Build
+
+Then select settings:
+
+* Choose the protocol: REST
+* Create new API: New API
+* Settings:
+** API Name: myapi
+** Endpoint Type: Regional (Regional API are deployed in the current AWS region)
+
+Then Save API.
+
+On resources Action I have to select two actions:
+
+* Create Resource: 
+** Resource Name: hello
+** Resource Path: hello
+
+Click on Create Resource
+
+Second Resource Action I select is Create Method:
+
+* Next I add three methods: GET, POST, PUT and configure the Lambda Function (WriteKinesis) in each Method by going to Integration Request.
+
+Also in order for the Lambda Function to receive the body and the requests parameter I had to go into Integration Request again and configure Mapping Templates. Click on Add mapping Template and type `application/json`.
+
+Then in Generate Template I selected `Method request passthrough`
+
+https://user-images.githubusercontent.com/63274055/167672051-17849b3d-09bf-441c-8ff5-befbb5ce2671.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167672051-17849b3d-09bf-441c-8ff5-befbb5ce2671.png[width=600]
+
+
+=== Setting up Kinesis Data Stream
+
+https://github.com/jecastrom/ironhack-final-project/blob/main/pic/kdatastream.gif[Enlarge image]
+
+image::https://github.com/jecastrom/ironhack-final-project/blob/main/pic/kdatastream.gif[width=600]
+
+=== Setup IAM for API
+
+Here we make sure that the Lambda Function can actually write into Kinesis. 
+
+Added IAM policies to the Lambda Function:
+* AmazonKinesisFullAccess
+** Created a new policy called `MyKinesisWriteApiData` and added:
+** Kinesis => Write => PutRecord and PutRecords ==> Resources: All resources then add new policy to the WriteKinesis role.
+
+** Created new policy for the Lambda Function called `myGetDynamoDB` and added:
+** DynamoDB => Read => GetItem => All resources
+
+=== Create Ingestion Pipeline (Code)
+
+```python
+import json
+import boto3
+
+def lambda_handler(event, context):
+
+    print("MyEvent:")
+    print(event)
+
+#    mycontext = event.get("context")
+#    method = mycontext.get("http-method")
+    method = event['context']['http-method']
+
+# With this if else statement we are saying if the method that is 
+# coming in is a GET method then in the later # stages we use DynamoDB
+
+
+
+    if method == "GET":
+        # TODO: write code...
+        dynamo_client = boto3.client('dynamodb')
+
+        im_customerID = event['params']['querystring']['CustomerID']
+        print(im_customerID)
+        response = dynamo_client.get_item(TableName = 'Customers', Key = {'CustomerID':{'N': im_customerID}})
+        print(response['Item'])
+
+        #myreturn = "This is the return of the get"
+
+        return {
+            'statusCode': 200,
+            'body': json.dumps(response['Item'])
+           }
+
+# If the method is POST we send in our data. From the "event" 
+# we extract the body JSON, take this p_record string then we dump 
+# it into a recordstring variable.
+
+    elif method == "POST":
+
+#       mystring = event['params']['querystring']['param1']
+        p_record = event['body-json']
+        recordstring = json.dumps(p_record)
+
+# We create a client for Kinesis, put a record into Kinesis for the APiData stream.
+
+        client = boto3.client('kinesis')
+        response = client.put_record(
+            StreamName='APIData',
+            Data= recordstring,
+            PartitionKey='string'
+        )
+
+        return {
+            'statusCode': 200,
+            'body': json.dumps(p_record)
+        }
+    else:
+        return {
+            'statusCode': 501,
+            'body': json.dumps("Server Error")
+        }
+```
+
+=== Create Script to Send Data
+
+```python
+import pandas as pd
+import requests
+
+
+# URL of our endpoint. After deploying the API and creating a Stage we 
+# can see the URL of the stage we are in. In this case this is the POST URL.
+URL = "https://2krjwwbp8d.execute-api.us-east-1.amazonaws.com/prod/hello"
+
+
+#read the testfile with Pandas then goes into a DataFrame
+data = pd.read_csv('data/TestSample.csv', sep = ',')
+
+# write a single row from the testfile into the api
+#export = data.loc[2].to_json()
+#response = requests.post(URL, data = export)
+#print(response)
+
+# write all the rows from the testfile to the api as put request
+
+# Looping over the index of the data in the DataFrame and use 
+# every one of this lines, put them into a JSON then use it as an 
+# export for the URL
+for i in data.index:
+    try:
+        # convert the row to json
+        export = data.loc[i].to_json()
+
+        #send it to the api
+        response = requests.post(URL, data = export)
+
+        # print the returncode
+        print(export)
+        print(response)
+    except:
+        print(data.loc[i])
+```
+
+=== Testing the Data Ingestion Pipeline
+
+https://github.com/jecastrom/ironhack-final-project/blob/main/pic/test%20dip.gif[Enlarge image]
+
+image::https://github.com/jecastrom/ironhack-final-project/blob/main/pic/test%20dip.gif[width=900]
+
+
 
