@@ -47,3 +47,74 @@ ifndef::env-github[]
 endif::[]
 
 image::{image-url-ironhack}[width=900]
+
+====
+''''
+====
+
+Here I have done batch processing with AWS Glue on a Bulk Import Pipeline. This is useful in cases when we get a big file and import it into Redshift. Basically, we create a job that takes the data from S3 and writes it into Redshift.
+
+AWS Glue is an ETL service that takes data from somewhere, extracts it, transforms it, and then loads it elsewhere. 
+
+Glue also maps the structure of the data stored in the data source and creates a Glue Catalog.
+
+
+* Create a new table on Redshift that I called `bulkimport`
+
+```sql
+create table bulkimport(
+	InvoiceNo varchar(200) not null,
+	StockCode varchar(200) not null,
+	Description varchar(200) not null,
+	Quantity int not null,	
+	InvoiceDate varchar(200) not null,
+	UnitPrice float not null,
+	CustomerID int not null,  	
+ 	Country varchar(200) not null
+);
+```
+
+
+* In AWS Glue I create a Glue database I called `glue-transactionsdb`
+image::https://user-images.githubusercontent.com/63274055/168492814-f041f7b2-05d7-481a-9009-281c4ecc7438.png[width=600]
+
+*Before creating the crawlers I had to set the IAM policies
+
+** Created a role for  and added the policies:
+
+https://user-images.githubusercontent.com/63274055/168493736-767097bd-a90b-44c6-a7a0-b15cf126a780.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/168493736-767097bd-a90b-44c6-a7a0-b15cf126a780.png[width=600]
+
+** Created a VPC Endpoint to S3 so the Glue job can reach S3 out of the VPC
+
+https://user-images.githubusercontent.com/63274055/168561528-04f473ca-4ba0-42a6-80d3-5f480579b9f6.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/168561528-04f473ca-4ba0-42a6-80d3-5f480579b9f6.png[width=600]
+
+* I create two crawlers that are going to crawl the data sources, one crawler for the bulkImport folder and one crawler for Redshift. These crawlers are going to populate the table within the data catalogue.
+
+** `BulkImportCrawler`
+** `RedshiftTransactionsCrawler`
+
+https://user-images.githubusercontent.com/63274055/168495470-dcba5eb2-3a0d-4709-a21f-81147d7a4471.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/168495470-dcba5eb2-3a0d-4709-a21f-81147d7a4471.png[width=600]
+
+=== Testing the Batch Processing Pipeline
+
+Running the Glue job:
+
+I uploaded to S3 a CSV file from the data set with 100 records, run the Glue job and it executed successfully, and the 100 records where written in Redshift successfully.
+
+https://user-images.githubusercontent.com/63274055/168573413-8631241c-de04-4ca9-8d88-bfe0390ef728.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/168573413-8631241c-de04-4ca9-8d88-bfe0390ef728.png[width=600]
+
+https://user-images.githubusercontent.com/63274055/168574185-7743b652-932e-4b8d-bef5-08bf75882d4e.png[Enlarge image]
+image::https://user-images.githubusercontent.com/63274055/168574185-7743b652-932e-4b8d-bef5-08bf75882d4e.png[width=600]
+
+
+====
+''''
+====
