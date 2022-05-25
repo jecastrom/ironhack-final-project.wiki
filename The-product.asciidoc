@@ -72,4 +72,5 @@ To achieve this we need Data Pipelines and this platform has:
 
 https://github.com/jecastrom/ironhack-final-project/files/8699593/platform.pdf[Streaming Data Ingestion Platform on AWS PDF download]
 
+https://user-images.githubusercontent.com/63274055/168583335-f63a61bb-13d2-4208-9317-729237822721.jpg[Enlarge image]
 image::https://user-images.githubusercontent.com/63274055/168583335-f63a61bb-13d2-4208-9317-729237822721.jpg[width=400]
