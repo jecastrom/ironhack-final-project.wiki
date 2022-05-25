@@ -48,7 +48,7 @@ endif::[]
 
 image::{image-url-ironhack}[width=900]
 
-image::https://github.com/jecastrom/ironhack-final-project/blob/main/pic/7.png[width=800]
+image::https://github.com/jecastrom/ironhack-final-project/blob/main/pic/7.png[width=900]
 
 = About the project:
 
