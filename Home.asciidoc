@@ -48,6 +48,8 @@ endif::[]
 
 image::{image-url-ironhack}[width=900]
 
+image::https://github.com/jecastrom/ironhack-final-project/blob/main/pic/7.png[width=800]
+
 = About the project:
 
 In essence, I want to simulate a stream of transactions on an e-commerce platform to make sure that once the data is coming in, the data is getting processed, and stored, then be accessible to be used and visualised.
