@@ -48,6 +48,11 @@ endif::[]
 
 image::{image-url-ironhack}[width=900]
 
+====
+''''
+====
+
+
 What I wanted this data platform to do is handle data that is generated continuously (e-commerce transactions), and automate the process of moving this data from point A to point B. Then be able to do different things with this data by storing it for different purposes.
 
 To achieve this we need Data Pipelines and this platform has:
