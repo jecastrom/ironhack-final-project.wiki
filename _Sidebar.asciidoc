@@ -28,95 +28,66 @@
 
 == * {1}[`*_The product_*`]
 
-====
-''''
-====
+
 
 
 == * {2}[`*_Data Sources_*`]
 
-====
-''''
-====
+
 
 == * {3}[`*_What am I going to build_*`]
 
-====
-''''
-====
+
 
 == * {4}[`*_Relational storage vs Non-relational storage_*`]
 
-====
-''''
-====
+
 
 == * {5}[`*_Platform Design_*`]
 
-====
-''''
-====
+
 
 == * {6}[`*_Planning the Data Pipelines_*`]
 
-====
-''''
-====
+
 
 
 == * {7}[`*_Building the Data Ingestion Pipeline_*`]
 
 
 
-====
-''''
-====
+
 
 
 == * {8}[`*_Building the Stream To Raw S3 Storage Pipeline_*`]
 
 
-====
-''''
-====
 
 
 == * {9}[`*_Building the Stream To DynamoDB Pipeline_*`]
 
 
-====
-''''
-====
+
 
 
 == * {10}[`*_Building the Visualization API_*`]
 
 
-====
-''''
-====
 
 
 == * {11}[`*_Building the Visualization Pipeline Redshift Data Warehouse_*`]
 
 
-====
-''''
-====
+
 
 
 == * {12}[`*_Building a Batch Processing Pipeline with Glue_*`]
 
-====
-''''
-====
+
 
 == * {13}[`*_Project PowerPoint Deck_*`]
 
 
-====
-''''
-====
 
 
 == * {14}[`*_Demo of the Platform_*`]
