@@ -47,3 +47,20 @@ ifndef::env-github[]
 endif::[]
 
 image::{image-url-ironhack}[width=900]
+
+====
+''''
+====
+
+
+[NOTE]
+====
+To re-start the demo from the beginning please refresh the page or do Ctr + R
+====
+
+image::https://github.com/jecastrom/ironhack-final-project/blob/main/pic/demo%20stream%20data%20platform.gif[width=900]
+
+====
+''''
+====
+
