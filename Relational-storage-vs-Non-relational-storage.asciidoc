@@ -64,3 +64,8 @@ At first glance, I would say that this is a very structured and simple dataset, 
 On a small scale, this setup is totally valid, however, if we think of having millions of customers, all processing the data, especially when writing the data as invoices are being created all the time with many writes, needing to go fast, with every import indexes would need to be created, this setup would create extra levels of complexity and slowing down the platform.
 
 What I rather use here is a Non-relational wide column store.
+
+====
+''''
+====
+
