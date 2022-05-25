@@ -1,6 +1,6 @@
 :stylesheet: boot-darkly.css
 :linkcss: boot-darkly.css
-:image-url-ironhack: https://github.com/jecastrom/ironhack-final-project/blob/main/pic/banner%20pro%201.png
+//:image-url-ironhack: https://github.com/jecastrom/ironhack-final-project/blob/main/pic/banner%20pro%201.png
 :my-name: Jorge Castro DAPT NOV2021
 :description:
 //:fn-xxx: Add the explanation foot note here bla bla
