@@ -47,3 +47,89 @@ ifndef::env-github[]
 endif::[]
 
 image::{image-url-ironhack}[width=900]
+
+====
+''''
+====
+
+
+=== Setup S3 Bucket
+
+https://user-images.githubusercontent.com/63274055/167963196-a814c399-e63d-426b-aadd-82d3c5a51014.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167963196-a814c399-e63d-426b-aadd-82d3c5a51014.png[width=600]
+
+=== Configure IAM for S3
+
+Created a IAM role for a Lambda Function and added policies to it. 
+
+https://user-images.githubusercontent.com/63274055/168026755-35df6ea2-3f63-43bf-94ff-61dfc3edd2ef.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/168026755-35df6ea2-3f63-43bf-94ff-61dfc3edd2ef.png[width=600]
+
+=== Creating Lambda For S3 Insert
+
+* Created Lambda Function from Blueprint `kinesis-process-record-python`. 
+* Added existing role `Lambda-Kinesis-S3-Writer`
+* The Kinesis trigger is the previous Kinesis Data Stream I named `APIData`.
+* Batch size determines how many lines of data will be on every file. I left it to 100 lines.
+
+The Lambda code:
+
+```python
+from __future__ import print_function
+
+import base64
+# We need base64 as the messages from Kinesis are base64 encoded
+import json
+# boto3 to connect to S3
+import boto3
+from datetime import datetime
+
+# Creating a boto3 Client for S3
+s3_client = boto3.client('s3')
+
+# Converting datetime object to string
+dateTimeObj = datetime.now()
+
+# formatting the string
+timestampStr = dateTimeObj.strftime("%d-%b-%Y-%H%M%S")
+
+# Creating a list for Kinesis records
+kinesisRecords = []
+
+# Function to process the incoming events from Kinesis or lines of data 
+# I chose when setting up the Lambda Function
+def lambda_handler(event, context):
+    #print("Received event: " + json.dumps(event, indent=2))
+    for record in event['Records']:
+        # Kinesis data is base64 encoded so here we encode it.
+        # If we run into the error: [ERROR] TypeError: sequence item 0: expected str instance, bytes found
+        # then we add the encoding into UTF8: 
+        #payload = base64.b64decode(record['kinesis']['data']).decode('utf-8')
+        payload = base64.b64decode(record['kinesis']['data'])
+
+
+        # appending each record to a list
+        kinesisRecords.append(payload)
+        # this is just for logging
+        # print("Decoded payload: " + payload)
+
+    # making a string out of the list. Backslash n for new line in the s3 file
+    ex_string = '\n'.join(kinesisRecords)
+
+    # generate the name for the file with the timestamp
+    mykey = 'output-' + timestampStr + '.txt'
+
+    #putting the file into the s3 bucket
+    response = s3_client.put_object(Body=ex_string, Bucket='stream-data-lake', Key= mykey)
+    # returning how many records have been processed within the function
+    return 'Successfully processed {} records.'.format(len(event['Records']))
+```
+=== Testing the Stream To Raw S3 Storage Pipeline
+
+https://github.com/jecastrom/ironhack-final-project/blob/main/pic/stream%20to%20s3%20pp.gif[Enlarge image]
+
+image::https://github.com/jecastrom/ironhack-final-project/blob/main/pic/stream%20to%20s3%20pp.gif[width=800]
+
+
