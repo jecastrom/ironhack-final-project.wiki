@@ -47,3 +47,73 @@ ifndef::env-github[]
 endif::[]
 
 image::{image-url-ironhack}[width=900]
+
+====
+''''
+====
+
+Pipelines are the main vehicle that makes data science happen. Pipelines make sure that the data flows from the moment data gets in (Ingestion) through the whole platform and make the data accessible to other systems, data analysts, data scientist and internal users.
+
+=== Data Ingestion Pipeline for high ingestion loads
+
+https://user-images.githubusercontent.com/63274055/167260893-0038d3ed-83af-425e-a66c-ed5b188c04bd.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167260893-0038d3ed-83af-425e-a66c-ed5b188c04bd.png[width=600]
+
+I am going to create a Client that simulates the streaming of the data. It has the CSV file from Kaggle.
+Then my aim is to send in rows from the CSV file as JSON into the url of the API gateway.
+
+The Client is going to basically take each row of the CSV file, convert it into a JSON object, then adds that JSON object (each row of the CSV file) into the body of the HTTP post, then post it to the API.
+
+Once it is on the API gateway, where the URL is hosted, there is going to be a Lambda Function triggered, then this Lambda Function is going to take the body of tke post and it is going to write it into Kinesis.
+
+=== Stream to S3 Raw Storage Pipeline
+
+https://user-images.githubusercontent.com/63274055/167261665-f99cff9d-fe81-40ad-b7ac-34f6e2a0020c.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167261665-f99cff9d-fe81-40ad-b7ac-34f6e2a0020c.png[width=600]
+
+The idea here is to take the data that is in Kinesis Stream, trigger the Lambda with it each and every time something is inserted into the Kinesis Data Stream then puts the data into a S3 bucket as a file.
+
+The main use case of this pipeline is to put data into a datalake so we can later on use this data in different processes.
+
+
+=== Stream to DynamoDB Pipeline
+
+https://user-images.githubusercontent.com/63274055/167268945-5d7be067-3a2f-4388-b92e-9d5539e780a5.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167268945-5d7be067-3a2f-4388-b92e-9d5539e780a5.png[width=600]
+
+This pipeline is going to stream the data from Kinesis into DynamoDB.
+
+Having the data buffered into Kinesis, the data needs to be processed and sent to DynamoDB. This pipeline is similar to the previous one, I am going to take the Kinesis stream data (messages), trigger a Lambda Function with it each time it comes in, and this Lambda Function then re-processes and re-formats the data according to how I am going to then query it later.
+
+=== Visualization Pipeline API
+
+https://user-images.githubusercontent.com/63274055/167271582-c47599d6-1227-455f-b5f3-761de17f3d8f.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167271582-c47599d6-1227-455f-b5f3-761de17f3d8f.png[width=600]
+
+
+Here I will build an API to query items from an invoice.
+
+On the left side the data resides in DynamoDB Invoices Table and on the right side is where the Client sits. The Client could be for example an app, an UI. So the Client makes a call onto the invoice API and tells it basically that is has an invoice number, now tell me all the items. Then the request gets processed by a Lambda Function which is going to look into DynamoDB, take the data and return it to the Client. The way I will do this is by sending the invoice number in the request parameter.
+
+=== Visualization Pipeline Redshift Data Warehouse
+
+https://user-images.githubusercontent.com/63274055/167290091-e1b30c46-3111-40b7-9d66-31be449e6d28.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167290091-e1b30c46-3111-40b7-9d66-31be449e6d28.png[width=600]
+
+AWS Kinesis Firehose Delivery Stream is ideal to process data in Kinesis. Firehose Delivery Stream basically docks on the Kinesis Data Stream and they can process the data further. Then the Delivery Stream automatically delivers the data to the Redshift Data Warehouse with not extra processing.
+
+So I am going to connect the Firehose to the Stream and the Firehose then writes the data into an intermediate S3 bucket. Once there in S3 Kinesis Firehose will trigger a copy to Redshift Function and that copies the complete content of the files into the Redshift table. Once the data is on Redshift we can connect to Tableau and access the data. 
+
+=== Batch Processing Pipeline
+
+https://user-images.githubusercontent.com/63274055/167305636-a5c61110-548c-4cd2-b02e-40e2cb75ceaa.png[Enlarge image]
+
+image::https://user-images.githubusercontent.com/63274055/167305636-a5c61110-548c-4cd2-b02e-40e2cb75ceaa.png[width=600]
+
+To be able to handle those cases when hundreds of Gb of data need to be uploaded, feeding this data to the Stream Processing would be inefficient. Instead we can do this with a bulk import. So we would simply store the file into S3, CloudWatch would trigger a Lambda Function which takes the data and write it into the DynamoDB tables and into Redshift.
+
