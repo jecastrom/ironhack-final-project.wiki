@@ -48,6 +48,9 @@ endif::[]
 
 image::{image-url-ironhack}[width=900]
 
+====
+''''
+====
 
 https://www.kaggle.com/datasets/carrie1/ecommerce-data[E-Commerce Data]
 
@@ -64,4 +67,8 @@ invoice date
 Unit price and quantity field
 
 540.000 rows
+
+====
+''''
+====
 
