@@ -1,3 +1,5 @@
 https://docs.aws.amazon.com/lambda/index.html[AWS Lambda Documentation]
 
 https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html[Amazon API Gateway]
+
+https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html[Amazon DynamoDB]
