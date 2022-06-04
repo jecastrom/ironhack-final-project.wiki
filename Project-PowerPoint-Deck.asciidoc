@@ -52,7 +52,7 @@ image::{image-url-ironhack}[width=900]
 ''''
 ====
 
-https://youtu.be/8tlfhuYsJuI[Project PowerPoint Deck Video]
+https://youtu.be/wd6wJHcIbJQ[Project PowerPoint Deck Video]
 
 ====
 ''''
